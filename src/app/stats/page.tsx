@@ -43,7 +43,7 @@ export default async function PublicStatsPage({ searchParams }: { searchParams: 
   });
 
   const programs = await prisma.program.findMany({
-    where: { isOpen: true },
+    orderBy: { name: 'asc' },
     include: {
       _count: {
         select: { 

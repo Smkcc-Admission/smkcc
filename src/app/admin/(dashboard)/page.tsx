@@ -49,7 +49,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
   const paidApplicants = await prisma.applicant.count({ where: { ...whereCondition, status: 'PAID' } });
   const rejectedApplicants = await prisma.applicant.count({ where: { ...whereCondition, status: 'REJECTED' } });
 
-  const programQueryWhere: any = { isOpen: true };
+  const programQueryWhere: any = {};
   if (userRole === 'STAFF' && userProgramId) {
     programQueryWhere.id = userProgramId;
   }

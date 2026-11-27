@@ -41,7 +41,7 @@ export async function GET(req: Request) {
     const approvedApplicants = await prisma.applicant.count({ where: { ...whereCondition, status: 'APPROVED' } });
     const paidApplicants = await prisma.applicant.count({ where: { ...whereCondition, status: 'PAID' } });
 
-    const programQueryWhere: any = { isOpen: true };
+    const programQueryWhere: any = {};
     if (userRole === 'STAFF' && userProgramId) {
       programQueryWhere.id = userProgramId;
     }

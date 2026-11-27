@@ -48,7 +48,7 @@ export default async function AdminApplicantsPage({ searchParams }: { searchPara
     orderBy: { createdAt: 'desc' }
   });
 
-  const programQueryWhere: any = { isOpen: true };
+  const programQueryWhere: any = {};
   if (userRole === 'STAFF' && userProgramId) {
     programQueryWhere.id = userProgramId;
   }
